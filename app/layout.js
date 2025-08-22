@@ -1,15 +1,11 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { AppSidebar } from "@/components/app-sidebar";
 import "./globals.css";
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import Dashboard from "./dashboard/page";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Users from "./users/page";
+import Link from "next/link";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata = {
   title: "Create Next App",
@@ -18,12 +14,37 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+    // <html lang="en">
+    //   <body className="">
+    //     {true ? (
+    //       <main className="w-full bg-white">{children} </main>
+    //     ) : (
+    //       <SidebarProvider>
+    //         <AppSidebar />
+    //         <main className="w-full bg-white">
+    //           <SidebarTrigger />
+    //           <aside>
+    //             <ul>
+    //               <li>
+    //                 <Link href="/">Dashboard</Link>
+    //               </li>
+    //               {/* <li>
+    //                 <Link href="/users">Users</Link>
+    //               </li> */}
+    //             </ul>
+    //           </aside>
+    //         </main>
+    //       </SidebarProvider>
+    //     )}
+    //   </body>
+    // </html>
+
+      <html lang="en">
+     <body>
+        <main style={{ padding: '1rem' }}>
+          {children}
+        </main>
+     </body>
     </html>
   );
 }
